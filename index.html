@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUZ - Restaurante Bar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">CRUZ</div>
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="#" class="login-btn" id="loginBtn">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">CRUZ</h1>
+            <p class="hero-subtitle">Donde los sabores se encuentran con la pasión</p>
+            <a href="#menu" class="btn">Ver Menú</a>
+        </div>
+    </section>
+
+    <!-- Sección Sobre Nosotros -->
+    <section id="nosotros" class="about">
+        <div class="container">
+            <h2>Sobre Nosotros</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>En <strong>CRUZ</strong> creemos que la buena comida une a las personas. Nuestro restaurante combina los sabores tradicionales con un toque moderno, creando experiencias únicas para cada cliente.</p>
+                    <p>Ubicados en el corazón de la ciudad, ofrecemos un ambiente acogedor donde cada plato cuenta una historia y cada visita se convierte en un momento especial.</p>
+                    <a href="#contacto" class="btn">Visítanos</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Interior del restaurante">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Menú -->
+    <section id="menu" class="menu">
+        <div class="container">
+            <h2>Nuestro Menú</h2>
+            
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="all">Todo</button>
+                <button class="category-btn" data-category="desayunos">Desayunos</button>
+                <button class="category-btn" data-category="sandwiches">Sandwiches</button>
+                <button class="category-btn" data-category="combos">Combos</button>
+                <button class="category-btn" data-category="comida">Comida</button>
+                <button class="category-btn" data-category="bebidas">Bebidas</button>
+            </div>
+            
+            <div class="menu-grid" id="menuGrid">
+                <!-- Los productos se cargan dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <h2>Contacto</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Información</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Cruz del Eje, Córdoba</p>
+                    <p><i class="fas fa-phone"></i> +54 9 3545 123456</p>
+                    <p><i class="fas fa-envelope"></i> info@cruz.com</p>
+                    <p><i class="fas fa-clock"></i> Lun-Dom: 8:00 - 02:00</p>
+                    
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3417.132686202503!2d-64.8079237243486!3d-31.09291897437346!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x942d84d1d7a354d1%3A0x5c5537a5f6d93e3b!2sCruz%20del%20Eje%2C%20C%C3%B3rdoba!5e0!3m2!1ses!2sar!4v1690838400000!5m2!1ses!2sar" allowfullscreen loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">CRUZ</div>
+                <p>Restaurante Bar - Donde cada comida es una experiencia</p>
+                <p class="copyright">&copy; 2024 CRUZ. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-container">
+            <div class="login-header">
+                <h2>ACCESO ADMIN</h2>
+                <p>Panel de Administración</p>
+            </div>
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Usuario" id="username" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" placeholder="Contraseña" id="password" required>
+                </div>
+                <button type="submit" class="login-btn">ENTRAR</button>
+            </form>
+            <div class="login-footer">
+                <p>Usuario: <strong>admin</strong> | Contraseña: <strong>admin</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2>PANEL ADMINISTRATIVO</h2>
+            <button class="close-admin" id="closeAdmin">✕</button>
+        </div>
+        
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="products">Productos</button>
+            <button class="tab-btn" data-tab="add">Agregar Producto</button>
+        </div>
+
+        <div class="admin-content">
+            <!-- Lista de Productos -->
+            <div class="tab-content active" id="products-tab">
+                <h3>Gestión de Productos</h3>
+                <div class="products-list" id="productsList">
+                    <!-- Los productos se cargan aquí -->
+                </div>
+            </div>
+
+            <!-- Formulario Agregar/Editar -->
+            <div class="tab-content" id="add-tab">
+                <div class="admin-form">
+                    <h3 id="formTitle">Agregar Nuevo Producto</h3>
+                    <form id="productForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre</label>
+                                <input type="text" id="productName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Categoría</label>
+                                <select id="productCategory" required>
+                                    <option value="desayunos">Desayunos</option>
+                                    <option value="sandwiches">Sandwiches</option>
+                                    <option value="combos">Combos</option>
+                                    <option value="comida">Comida</option>
+                                    <option value="bebidas">Bebidas</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción</label>
+                            <textarea id="productDescription" rows="3"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Precio ($ARS)</label>
+                                <input type="number" id="productPrice" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Imagen URL</label>
+                                <input type="text" id="productImage">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn-cancel" onclick="resetForm()">Cancelar</button>
+                            <button type="submit" class="btn-save">Guardar Producto</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
