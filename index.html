@@ -13,12 +13,20 @@
         <div class="container">
             <nav class="navbar">
                 <div class="logo">CRUZ</div>
-                <ul class="nav-links">
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#nosotros">Nosotros</a></li>
-                    <li><a href="#menu">Menú</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
-                    <li><a href="#" class="login-btn" id="loginBtn">Admin</a></li>
+                
+                <!-- Menu Hamburguesa -->
+                <div class="menu-toggle" id="menuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#inicio" onclick="closeMobileMenu()">Inicio</a></li>
+                    <li><a href="#nosotros" onclick="closeMobileMenu()">Nosotros</a></li>
+                    <li><a href="#menu" onclick="closeMobileMenu()">Menú</a></li>
+                    <li><a href="#contacto" onclick="closeMobileMenu()">Contacto</a></li>
+                    <li><a href="#" class="login-btn" id="loginBtn" onclick="closeMobileMenu()">Admin</a></li>
                 </ul>
             </nav>
         </div>

@@ -7,8 +7,42 @@ document.addEventListener('DOMContentLoaded', function() {
     initMenu();
     initLogin();
     initAdmin();
+    initMobileMenu();
     loadSampleProducts();
 });
+
+// Menu Hamburguesa para Mobile
+function initMobileMenu() {
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', function() {
+        navLinks.classList.toggle('active');
+        menuToggle.classList.toggle('active');
+    });
+
+    // Cerrar menú al hacer click en un enlace
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', function() {
+            closeMobileMenu();
+        });
+    });
+
+    // Cerrar menú al hacer click fuera
+    document.addEventListener('click', function(event) {
+        if (!event.target.closest('.navbar') && navLinks.classList.contains('active')) {
+            closeMobileMenu();
+        }
+    });
+}
+
+function closeMobileMenu() {
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    navLinks.classList.remove('active');
+    menuToggle.classList.remove('active');
+}
 
 // Sistema de Menú
 function initMenu() {
@@ -251,16 +285,16 @@ function getDefaultImage(category) {
 
 function showNotification(message) {
     // Crear notificación simple
-    alert(message); // En una versión mejorada podrías hacer un toast notification
+    alert(message);
 }
 
 // Productos de muestra
 function loadSampleProducts() {
     products = [
         {
-            name: 'burger Completo',
+            name: 'Desayuno Completo',
             category: 'desayunos',
-            description: 'medallon de carne lechuga tomate salsa de la casa ketchut y papas fritas ',
+            description: 'Huevos, tostadas, jugo de naranja y café',
             price: '12.000',
             image: 'https://images.unsplash.com/photo-1551782450-17144efb9c50?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60'
         },
